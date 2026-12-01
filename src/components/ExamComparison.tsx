@@ -3,6 +3,8 @@ import { motion, AnimatePresence } from 'motion/react';
 import { EXAM_COMPARISON_DATA, ComparisonRow, INTERPOLATION_DATA, InterpolationPoint } from '../data/examComparisonData';
 import { TIER_VISUAL_DATA, TierVisualInfo } from '../data/tierVisualData';
 import { PercentileBellCurve } from './PercentileBellCurve';
+import { CLUSTER_WEIGHTS } from '../data/snbt2030UndipData';
+import { SUBTEST_KEYS, SUBTEST_CEILING, SCORE_FLOOR, SubtestKey, thetaFromSubtestScore, rankFromTheta, topPctFromTheta } from '../data/snbtScoring';
 import { Snbt2030Simulator } from './Snbt2030Simulator';
 import { 
   Trophy, 
@@ -1766,18 +1768,26 @@ export const ExamComparison: React.FC<ExamComparisonProps> = ({ t, language }) =
       return 0.5 * (1 + sign * y);
     };
 
-    const getSubtestRank = (score: number) => {
-      const Z = (score - 500) / 105;
-      const cdfVal = localNormalCDF(Z);
-      return Math.max(1, Math.min(850000, Math.round((1 - cdfVal) * 850000)));
-    };
+    // Ranks come from theta (z-score). Subtest theta is read from the subtest score with its own maximum.
+    const subVals: Record<SubtestKey, number> = { pu: utbkPU, pbm: utbkPBM, ppu: utbkPPU, pk: utbkPK, litIndo: utbkLitIndo, litIng: utbkLitIng, pm: utbkPM };
+    const thetas = Object.fromEntries(SUBTEST_KEYS.map(k => [k, thetaFromSubtestScore(subVals[k], k)])) as Record<SubtestKey, number>;
+    const thetaAvg = SUBTEST_KEYS.reduce((a, k) => a + thetas[k], 0) / SUBTEST_KEYS.length;
+    // Cluster theta = cluster-weighted average of subtest thetas
+    const clusterTheta = (cluster: string) =>
+      SUBTEST_KEYS.reduce((a, k) => a + (CLUSTER_WEIGHTS as any)[cluster].weights[k] * thetas[k], 0);
 
-    const getGlobalRank = (score: number) => {
-      const CDF_User = localNormalCDF((score - 525) / 80);
-      const CDF_Max = localNormalCDF((825 - 525) / 80);
-      const CDF_Min = localNormalCDF((275 - 525) / 80);
-      const Persentil_Scaled = (CDF_User - CDF_Min) / (CDF_Max - CDF_Min || 1);
-      return Math.max(1, Math.min(850000, Math.round((1 - Persentil_Scaled) * 850000)));
+    const getSubtestRank = (key: SubtestKey) => rankFromTheta(thetas[key]);
+    const getGlobalRank = (theta: number) => rankFromTheta(theta);
+    // Average-score rank follows the comparison table (irt score -> rank), linear between tiers
+    const rankFromIrtTable = (score: number) => {
+      const pts = [...INTERPOLATION_DATA].sort((a, b) => a.irt - b.irt);
+      if (score <= pts[0].irt) return pts[0].rank;
+      if (score >= pts[pts.length - 1].irt) return pts[pts.length - 1].rank;
+      let i = 1;
+      while (score > pts[i].irt) i++;
+      const lo = pts[i - 1], hi = pts[i];
+      const f = (score - lo.irt) / (hi.irt - lo.irt || 1);
+      return Math.max(1, Math.round(lo.rank + f * (hi.rank - lo.rank)));
     };
 
     const getOsuPP = (score: number) => {
@@ -1792,11 +1802,11 @@ export const ExamComparison: React.FC<ExamComparisonProps> = ({ t, language }) =
       }
     };
 
-    const rawTeknik = (0.25 * utbkPM) + (0.20 * utbkPK) + (0.20 * utbkPU) + (0.15 * utbkLitIng) + (0.10 * utbkLitIndo) + (0.05 * utbkPBM) + (0.05 * utbkPPU);
-    const rawSosial = (0.25 * utbkPBM) + (0.25 * utbkLitIndo) + (0.15 * utbkPPU) + (0.15 * utbkPU) + (0.10 * utbkLitIng) + (0.05 * utbkPM) + (0.05 * utbkPK);
-    const rawKesehatan = (0.25 * utbkPU) + (0.25 * utbkLitIng) + (0.15 * utbkPK) + (0.15 * utbkPM) + (0.10 * utbkLitIndo) + (0.05 * utbkPBM) + (0.05 * utbkPPU);
-    const rawBisnis = (0.25 * utbkPK) + (0.25 * utbkPM) + (0.15 * utbkLitIng) + (0.15 * utbkPU) + (0.10 * utbkPBM) + (0.05 * utbkLitIndo) + (0.05 * utbkPPU);
-    const rawSastra = (0.30 * utbkLitIng) + (0.25 * utbkPPU) + (0.15 * utbkLitIndo) + (0.10 * utbkPBM) + (0.10 * utbkPU) + (0.05 * utbkPM) + (0.05 * utbkPK);
+    const rawTeknik = SUBTEST_KEYS.reduce((a, k) => a + (CLUSTER_WEIGHTS as any)['teknik'].weights[k] * subVals[k], 0);
+    const rawSosial = SUBTEST_KEYS.reduce((a, k) => a + (CLUSTER_WEIGHTS as any)['sosial'].weights[k] * subVals[k], 0);
+    const rawKesehatan = SUBTEST_KEYS.reduce((a, k) => a + (CLUSTER_WEIGHTS as any)['kesehatan'].weights[k] * subVals[k], 0);
+    const rawBisnis = SUBTEST_KEYS.reduce((a, k) => a + (CLUSTER_WEIGHTS as any)['bisnis'].weights[k] * subVals[k], 0);
+    const rawSastra = SUBTEST_KEYS.reduce((a, k) => a + (CLUSTER_WEIGHTS as any)['sastra'].weights[k] * subVals[k], 0);
 
     const scores = [utbkPU, utbkPBM, utbkPPU, utbkPK, utbkLitIndo, utbkLitIng, utbkPM];
     const Rata_Rata_Murni = scores.reduce((a, b) => a + b, 0) / 7;
@@ -1804,17 +1814,18 @@ export const ExamComparison: React.FC<ExamComparisonProps> = ({ t, language }) =
     const mean = Rata_Rata_Murni;
     const variance = scores.reduce((sum, score) => sum + Math.pow(score - mean, 2), 0) / 7;
     const SD_Internal = Math.sqrt(variance);
+    const SD_Theta = Math.sqrt(SUBTEST_KEYS.reduce((a, k) => a + Math.pow(thetas[k] - thetaAvg, 2), 0) / SUBTEST_KEYS.length);
     const Min_Subtest = Math.min(...scores);
     const Z_Internal = (mean - Min_Subtest) / Math.max(1, SD_Internal);
 
     const subtestsInfo = [
-      { key: "pu", label: "PU", val: utbkPU, wTeknik: 0.20, wSosial: 0.15, wKesehatan: 0.25, wBisnis: 0.15, wSastra: 0.10 },
-      { key: "pbm", label: "PBM", val: utbkPBM, wTeknik: 0.05, wSosial: 0.25, wKesehatan: 0.05, wBisnis: 0.10, wSastra: 0.10 },
-      { key: "ppu", label: "PPU", val: utbkPPU, wTeknik: 0.05, wSosial: 0.15, wKesehatan: 0.05, wBisnis: 0.05, wSastra: 0.25 },
-      { key: "pk", label: "PK", val: utbkPK, wTeknik: 0.20, wSosial: 0.05, wKesehatan: 0.15, wBisnis: 0.25, wSastra: 0.05 },
-      { key: "litIndo", label: "Literasi Indonesia", val: utbkLitIndo, wTeknik: 0.10, wSosial: 0.25, wKesehatan: 0.10, wBisnis: 0.05, wSastra: 0.15 },
-      { key: "litIng", label: "Literasi Inggris", val: utbkLitIng, wTeknik: 0.15, wSosial: 0.10, wKesehatan: 0.25, wBisnis: 0.15, wSastra: 0.30 },
-      { key: "pm", label: "PM", val: utbkPM, wTeknik: 0.25, wSosial: 0.05, wKesehatan: 0.15, wBisnis: 0.25, wSastra: 0.05 },
+      { key: "pu", label: "PU", val: utbkPU, max: SUBTEST_CEILING.pu, wTeknik: CLUSTER_WEIGHTS.teknik.weights.pu, wSosial: CLUSTER_WEIGHTS.sosial.weights.pu, wKesehatan: CLUSTER_WEIGHTS.kesehatan.weights.pu, wBisnis: CLUSTER_WEIGHTS.bisnis.weights.pu, wSastra: CLUSTER_WEIGHTS.sastra.weights.pu },
+      { key: "pbm", label: "PBM", val: utbkPBM, max: SUBTEST_CEILING.pbm, wTeknik: CLUSTER_WEIGHTS.teknik.weights.pbm, wSosial: CLUSTER_WEIGHTS.sosial.weights.pbm, wKesehatan: CLUSTER_WEIGHTS.kesehatan.weights.pbm, wBisnis: CLUSTER_WEIGHTS.bisnis.weights.pbm, wSastra: CLUSTER_WEIGHTS.sastra.weights.pbm },
+      { key: "ppu", label: "PPU", val: utbkPPU, max: SUBTEST_CEILING.ppu, wTeknik: CLUSTER_WEIGHTS.teknik.weights.ppu, wSosial: CLUSTER_WEIGHTS.sosial.weights.ppu, wKesehatan: CLUSTER_WEIGHTS.kesehatan.weights.ppu, wBisnis: CLUSTER_WEIGHTS.bisnis.weights.ppu, wSastra: CLUSTER_WEIGHTS.sastra.weights.ppu },
+      { key: "pk", label: "PK", val: utbkPK, max: SUBTEST_CEILING.pk, wTeknik: CLUSTER_WEIGHTS.teknik.weights.pk, wSosial: CLUSTER_WEIGHTS.sosial.weights.pk, wKesehatan: CLUSTER_WEIGHTS.kesehatan.weights.pk, wBisnis: CLUSTER_WEIGHTS.bisnis.weights.pk, wSastra: CLUSTER_WEIGHTS.sastra.weights.pk },
+      { key: "litIndo", label: "Literasi Indonesia", val: utbkLitIndo, max: SUBTEST_CEILING.litIndo, wTeknik: CLUSTER_WEIGHTS.teknik.weights.litIndo, wSosial: CLUSTER_WEIGHTS.sosial.weights.litIndo, wKesehatan: CLUSTER_WEIGHTS.kesehatan.weights.litIndo, wBisnis: CLUSTER_WEIGHTS.bisnis.weights.litIndo, wSastra: CLUSTER_WEIGHTS.sastra.weights.litIndo },
+      { key: "litIng", label: "Literasi Inggris", val: utbkLitIng, max: SUBTEST_CEILING.litIng, wTeknik: CLUSTER_WEIGHTS.teknik.weights.litIng, wSosial: CLUSTER_WEIGHTS.sosial.weights.litIng, wKesehatan: CLUSTER_WEIGHTS.kesehatan.weights.litIng, wBisnis: CLUSTER_WEIGHTS.bisnis.weights.litIng, wSastra: CLUSTER_WEIGHTS.sastra.weights.litIng },
+      { key: "pm", label: "PM", val: utbkPM, max: SUBTEST_CEILING.pm, wTeknik: CLUSTER_WEIGHTS.teknik.weights.pm, wSosial: CLUSTER_WEIGHTS.sosial.weights.pm, wKesehatan: CLUSTER_WEIGHTS.kesehatan.weights.pm, wBisnis: CLUSTER_WEIGHTS.bisnis.weights.pm, wSastra: CLUSTER_WEIGHTS.sastra.weights.pm },
     ];
 
     let minSubInfo = subtestsInfo[0];
@@ -1943,11 +1954,7 @@ export const ExamComparison: React.FC<ExamComparisonProps> = ({ t, language }) =
             <div className="flex flex-col sm:flex-row items-center gap-6">
               <div className="relative w-24 h-24 rounded-2xl bg-gradient-to-tr from-pink-500 to-purple-600 p-1 shadow-lg shadow-pink-500/20 active:scale-95 transition-transform">
                 <div className="w-full h-full rounded-xl bg-slate-950 flex flex-col items-center justify-center overflow-hidden relative">
-                  <img
-                    src="/kemal-av-gaming.png"
-                    alt="Kemal Av Gaming"
-                    className="w-full h-full object-cover"
-                  />
+                  <Gamepad2 className="w-12 h-12 text-pink-400 animate-pulse" />
                   <div className="absolute bottom-1 bg-black/60 text-[8px] font-black tracking-widest text-pink-300 px-1.5 py-0.5 rounded uppercase">
                     LV.99
                   </div>
@@ -1986,7 +1993,7 @@ export const ExamComparison: React.FC<ExamComparisonProps> = ({ t, language }) =
           <div className="p-6 rounded-2xl bg-black/40 border border-white/10 backdrop-blur-md flex items-center justify-between shadow-lg relative group overflow-hidden">
             <div className="absolute -right-6 -bottom-6 w-24 h-24 bg-blue-500/5 rounded-full blur-2xl group-hover:bg-blue-500/10 transition-all duration-500" />
             <div className="space-y-1">
-              <span className="text-[10px] font-black uppercase tracking-[0.2em] text-blue-400">Rata-Rata Murni</span>
+              <span className="text-[10px] font-black uppercase tracking-[0.2em] text-blue-400">Rata-Rata</span>
               <h3 className="text-3xl font-black text-white font-mono">{Rata_Rata_Murni.toFixed(1)}</h3>
               <p className="text-[10px] font-semibold text-slate-400">Arithmetic Mean 7 Subtes</p>
             </div>
@@ -1998,11 +2005,11 @@ export const ExamComparison: React.FC<ExamComparisonProps> = ({ t, language }) =
           <div className="p-6 rounded-2xl bg-black/40 border border-white/10 backdrop-blur-md flex items-center justify-between shadow-lg relative group overflow-hidden">
             <div className="absolute -right-6 -bottom-6 w-24 h-24 bg-indigo-500/5 rounded-full blur-2xl group-hover:bg-indigo-500/10 transition-all duration-500" />
             <div className="space-y-1">
-              <span className="text-[10px] font-black uppercase tracking-[0.2em] text-indigo-400">Peringkat Rata-Rata Asli</span>
+              <span className="text-[10px] font-black uppercase tracking-[0.2em] text-indigo-400">Peringkat Rata-Rata</span>
               <h3 className="text-3xl font-black text-white font-mono">
-                #{getGlobalRank(Rata_Rata_Murni).toLocaleString('en-US')}
+                #{rankFromIrtTable(Rata_Rata_Murni).toLocaleString('en-US')}
               </h3>
-              <p className="text-[10px] font-semibold text-slate-400">Peringkat Nasional (Jalur 2B μ=525, σ=80)</p>
+              <p className="text-[10px] font-semibold text-slate-400">Peringkat Nasional (tabel perbandingan, skor rata-rata SNBT)</p>
             </div>
             <div className="p-3.5 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400">
               <Trophy className="w-6 h-6" />
@@ -2036,13 +2043,13 @@ export const ExamComparison: React.FC<ExamComparisonProps> = ({ t, language }) =
                 TERDETEKSI PENALTI SUBTES DI BAWAH RERATA NASIONAL (Z-Score &lt; 1.0)
               </h4>
               <p className="text-xs font-bold text-slate-300 leading-relaxed">
-                Beberapa nilai subtes Anda memiliki nilai Z-Score nasional di bawah 1.0 (Skor &lt; 600) dengan dampak penalti jauh lebih berat untuk subtes di bawah 500 (Z-Score &lt; 0.0). Sistem secara dinamis memberikan penalti proporsional yang **mengutamakan subtes dengan bobot tinggi** pada tiap rumpun jurusan secara independen (maksimal potongan dibatasi aman hingga 10% agar tidak terlalu brutal).
+                Beberapa nilai subtes Anda berada di bawah 605 (z penalti &lt; 1.0), dengan dampak penalti jauh lebih berat untuk subtes di bawah 500 (z penalti &lt; 0.0). Z penalti ini hanya untuk penalti rumpun, bukan z-score peringkat. Sistem secara dinamis memberikan penalti proporsional yang **mengutamakan subtes dengan bobot tinggi** pada tiap rumpun jurusan secara independen (maksimal potongan dibatasi aman hingga 10% agar tidak terlalu brutal).
               </p>
               <div className="text-[10px] font-mono text-rose-300/60 pt-1 flex flex-wrap gap-x-4">
-                <span>Rata murni: {Rata_Rata_Murni.toFixed(1)}</span>
+                <span>Rata-rata: {Rata_Rata_Murni.toFixed(1)}</span>
                 <span>Terendah: {minSubInfo.label} ({minSubInfo.val})</span>
-                <span>Internal SD: {SD_Internal.toFixed(1)}</span>
-                <span>SD-Kriteria: Nasional (μ=500, σ=105)</span>
+                <span>SD θ antar subtes: {SD_Theta.toFixed(2)}</span>
+                <span>Z penalti: (skor − 500) / 105</span>
               </div>
             </div>
           </motion.div>
@@ -2056,21 +2063,22 @@ export const ExamComparison: React.FC<ExamComparisonProps> = ({ t, language }) =
                 7 SUBTES UTBK-SNBT SLIDERS
               </h3>
               <p className="text-[10px] font-bold text-slate-400 mt-1">
-                Tarik slider untuk mengubah skor subtes mandiri (275 - 1000)
+                Tarik slider untuk mengubah skor subtes mandiri (250 - maksimal tiap subtes)
               </p>
             </div>
 
             <div className="space-y-5">
               {[
-                { label: "PU (Penalaran Umum)", val: utbkPU, setter: setUtbkPU, color: "accent-blue-500" },
-                { label: "PBM (Pemahaman Bacaan & Menulis)", val: utbkPBM, setter: setUtbkPBM, color: "accent-indigo-500" },
-                { label: "PPU (Pengetahuan & Pemahaman Umum)", val: utbkPPU, setter: setUtbkPPU, color: "accent-purple-500" },
-                { label: "PK (Pengetahuan Kuantitatif)", val: utbkPK, setter: setUtbkPK, color: "accent-emerald-500" },
-                { label: "Literasi Bahasa Indonesia", val: utbkLitIndo, setter: setUtbkLitIndo, color: "accent-amber-500" },
-                { label: "Literasi Bahasa Inggris", val: utbkLitIng, setter: setUtbkLitIng, color: "accent-rose-500" },
-                { label: "PM (Penalaran Matematika)", val: utbkPM, setter: setUtbkPM, color: "accent-teal-500" },
+                { key: "pu" as SubtestKey, label: "PU (Penalaran Umum)", val: utbkPU, setter: setUtbkPU, color: "accent-blue-500" },
+                { key: "pbm" as SubtestKey, label: "PBM (Pemahaman Bacaan & Menulis)", val: utbkPBM, setter: setUtbkPBM, color: "accent-indigo-500" },
+                { key: "ppu" as SubtestKey, label: "PPU (Pengetahuan & Pemahaman Umum)", val: utbkPPU, setter: setUtbkPPU, color: "accent-purple-500" },
+                { key: "pk" as SubtestKey, label: "PK (Pengetahuan Kuantitatif)", val: utbkPK, setter: setUtbkPK, color: "accent-emerald-500" },
+                { key: "litIndo" as SubtestKey, label: "Literasi Bahasa Indonesia", val: utbkLitIndo, setter: setUtbkLitIndo, color: "accent-amber-500" },
+                { key: "litIng" as SubtestKey, label: "Literasi Bahasa Inggris", val: utbkLitIng, setter: setUtbkLitIng, color: "accent-rose-500" },
+                { key: "pm" as SubtestKey, label: "PM (Penalaran Matematika)", val: utbkPM, setter: setUtbkPM, color: "accent-teal-500" },
               ].map((sub, index) => {
-                const subRank = getSubtestRank(sub.val);
+                const subRank = getSubtestRank(sub.key);
+                const subTheta = thetas[sub.key];
                 return (
                   <div key={index} className="space-y-1.5 p-3 rounded-xl hover:bg-white/5 border border-transparent hover:border-white/5 transition-all">
                     <div className="flex justify-between items-center">
@@ -2081,8 +2089,8 @@ export const ExamComparison: React.FC<ExamComparisonProps> = ({ t, language }) =
                     </div>
                     <input 
                       type="range"
-                      min={275}
-                      max={1000}
+                      min={SCORE_FLOOR}
+                      max={SUBTEST_CEILING[sub.key]}
                       value={sub.val}
                       onChange={(e) => sub.setter(parseInt(e.target.value))}
                       className="w-full cursor-pointer h-2 bg-slate-900 rounded-lg outline-none transition-all accent-pink-500"
@@ -2092,7 +2100,7 @@ export const ExamComparison: React.FC<ExamComparisonProps> = ({ t, language }) =
                         Peringkat Nasional: <span className="text-slate-300 font-bold">Peringkat #{subRank.toLocaleString('en-US')}</span>
                       </p>
                       <p className="text-[9px] font-mono text-slate-500">
-                        Z: {((sub.val - 500) / 105).toFixed(2)} (μ=500, σ=105)
+                        Z (θ): {subTheta.toFixed(2)} · Top {topPctFromTheta(subTheta).toFixed(2)}% (maks {SUBTEST_CEILING[sub.key]})
                       </p>
                     </div>
                   </div>
@@ -2171,7 +2179,7 @@ export const ExamComparison: React.FC<ExamComparisonProps> = ({ t, language }) =
                 };
 
                 return topPlays.map((item, index) => {
-                  const globalRank = getGlobalRank(item.final);
+                  const globalRank = rankFromIrtTable(item.final);
                   const weights = jurusansWeights[item.id] || [];
                   const penaltyVal = jurusansPenalties[item.id] ?? 1.0;
                   const isExpanded = !!expandedWeights[item.id];
