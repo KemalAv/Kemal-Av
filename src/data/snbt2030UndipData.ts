@@ -100,8 +100,8 @@ const FSM_MAJORS: UndipMajor[] = [
     snbpSeats: 49,
     snbtSeats: 74,
     mandiriSeats: 123,
-    passingScore: 680,
-    passingPP: 460,
+    passingScore: 693,
+    passingPP: 490,
     competitiveness: 'Sangat Ketat'
   },
   {
@@ -116,8 +116,8 @@ const FSM_MAJORS: UndipMajor[] = [
     snbpSeats: 37,
     snbtSeats: 56,
     mandiriSeats: 94,
-    passingScore: 648,
-    passingPP: 396,
+    passingScore: 653,
+    passingPP: 412,
     competitiveness: 'Ketat'
   },
   {
@@ -132,7 +132,7 @@ const FSM_MAJORS: UndipMajor[] = [
     snbpSeats: 24,
     snbtSeats: 36,
     mandiriSeats: 59,
-    passingScore: 662,
+    passingScore: 663,
     passingPP: 424,
     competitiveness: 'Ketat'
   },
@@ -148,8 +148,8 @@ const FSM_MAJORS: UndipMajor[] = [
     snbpSeats: 17,
     snbtSeats: 26,
     mandiriSeats: 42,
-    passingScore: 605,
-    passingPP: 310,
+    passingScore: 609,
+    passingPP: 316,
     competitiveness: 'Ramah'
   },
   // Sains Eksplorasi & Instrumentasi Medis (Subtotal: 451)
@@ -165,8 +165,8 @@ const FSM_MAJORS: UndipMajor[] = [
     snbpSeats: 37,
     snbtSeats: 56,
     mandiriSeats: 94,
-    passingScore: 622,
-    passingPP: 344,
+    passingScore: 636,
+    passingPP: 374,
     competitiveness: 'Menengah'
   },
   {
@@ -181,8 +181,8 @@ const FSM_MAJORS: UndipMajor[] = [
     snbpSeats: 24,
     snbtSeats: 36,
     mandiriSeats: 59,
-    passingScore: 596,
-    passingPP: 292,
+    passingScore: 611,
+    passingPP: 318,
     competitiveness: 'Ramah'
   },
   {
@@ -197,8 +197,8 @@ const FSM_MAJORS: UndipMajor[] = [
     snbpSeats: 17,
     snbtSeats: 26,
     mandiriSeats: 42,
-    passingScore: 585,
-    passingPP: 270,
+    passingScore: 587,
+    passingPP: 240,
     competitiveness: 'Sepi Peminat'
   },
   {
@@ -213,8 +213,8 @@ const FSM_MAJORS: UndipMajor[] = [
     snbpSeats: 12,
     snbtSeats: 18,
     mandiriSeats: 30,
-    passingScore: 684,
-    passingPP: 468,
+    passingScore: 671,
+    passingPP: 442,
     competitiveness: 'Menengah'
   },
   // Biokimia Terapan (Subtotal: 867)
@@ -262,8 +262,8 @@ const FSM_MAJORS: UndipMajor[] = [
     snbpSeats: 37,
     snbtSeats: 56,
     mandiriSeats: 94,
-    passingScore: 598,
-    passingPP: 296,
+    passingScore: 604,
+    passingPP: 302,
     competitiveness: 'Ramah'
   },
   {
@@ -278,8 +278,8 @@ const FSM_MAJORS: UndipMajor[] = [
     snbpSeats: 37,
     snbtSeats: 56,
     mandiriSeats: 94,
-    passingScore: 595,
-    passingPP: 290,
+    passingScore: 596,
+    passingPP: 274,
     competitiveness: 'Ramah'
   }
 ];
@@ -299,7 +299,7 @@ const FT_MAJORS: UndipMajor[] = [
     snbpSeats: 61,
     snbtSeats: 92,
     mandiriSeats: 153,
-    passingScore: 676,
+    passingScore: 673,
     passingPP: 452,
     competitiveness: 'Ketat'
   },
@@ -315,7 +315,7 @@ const FT_MAJORS: UndipMajor[] = [
     snbpSeats: 61,
     snbtSeats: 92,
     mandiriSeats: 153,
-    passingScore: 652,
+    passingScore: 650,
     passingPP: 404,
     competitiveness: 'Ketat'
   },
@@ -331,7 +331,7 @@ const FT_MAJORS: UndipMajor[] = [
     snbpSeats: 54,
     snbtSeats: 82,
     mandiriSeats: 136,
-    passingScore: 640,
+    passingScore: 638,
     passingPP: 380,
     competitiveness: 'Ketat'
   },
@@ -347,7 +347,7 @@ const FT_MAJORS: UndipMajor[] = [
     snbpSeats: 42,
     snbtSeats: 64,
     mandiriSeats: 106,
-    passingScore: 668,
+    passingScore: 665,
     passingPP: 436,
     competitiveness: 'Menengah'
   },
@@ -364,7 +364,7 @@ const FT_MAJORS: UndipMajor[] = [
     snbpSeats: 60,
     snbtSeats: 89,
     mandiriSeats: 149,
-    passingScore: 678,
+    passingScore: 675,
     passingPP: 456,
     competitiveness: 'Ketat'
   },
@@ -380,7 +380,7 @@ const FT_MAJORS: UndipMajor[] = [
     snbpSeats: 56,
     snbtSeats: 84,
     mandiriSeats: 140,
-    passingScore: 664,
+    passingScore: 661,
     passingPP: 428,
     competitiveness: 'Ketat'
   },
@@ -396,8 +396,8 @@ const FT_MAJORS: UndipMajor[] = [
     snbpSeats: 49,
     snbtSeats: 74,
     mandiriSeats: 123,
-    passingScore: 612,
-    passingPP: 324,
+    passingScore: 616,
+    passingPP: 332,
     competitiveness: 'Menengah'
   },
   {
@@ -412,7 +412,7 @@ const FT_MAJORS: UndipMajor[] = [
     snbpSeats: 24,
     snbtSeats: 36,
     mandiriSeats: 59,
-    passingScore: 654,
+    passingScore: 651,
     passingPP: 408,
     competitiveness: 'Menengah'
   },
@@ -429,7 +429,7 @@ const FT_MAJORS: UndipMajor[] = [
     snbpSeats: 60,
     snbtSeats: 89,
     mandiriSeats: 149,
-    passingScore: 663,
+    passingScore: 661,
     passingPP: 426,
     competitiveness: 'Ketat'
   },
@@ -445,7 +445,7 @@ const FT_MAJORS: UndipMajor[] = [
     snbpSeats: 49,
     snbtSeats: 74,
     mandiriSeats: 123,
-    passingScore: 686,
+    passingScore: 683,
     passingPP: 472,
     competitiveness: 'Menengah'
   },
@@ -461,7 +461,7 @@ const FT_MAJORS: UndipMajor[] = [
     snbpSeats: 24,
     snbtSeats: 36,
     mandiriSeats: 59,
-    passingScore: 646,
+    passingScore: 644,
     passingPP: 392,
     competitiveness: 'Menengah'
   },
@@ -477,7 +477,7 @@ const FT_MAJORS: UndipMajor[] = [
     snbpSeats: 24,
     snbtSeats: 36,
     mandiriSeats: 59,
-    passingScore: 676,
+    passingScore: 673,
     passingPP: 452,
     competitiveness: 'Ketat'
   },
@@ -494,7 +494,7 @@ const FT_MAJORS: UndipMajor[] = [
     snbpSeats: 56,
     snbtSeats: 84,
     mandiriSeats: 140,
-    passingScore: 672,
+    passingScore: 669,
     passingPP: 444,
     competitiveness: 'Ketat'
   },
@@ -510,7 +510,7 @@ const FT_MAJORS: UndipMajor[] = [
     snbpSeats: 37,
     snbtSeats: 56,
     mandiriSeats: 94,
-    passingScore: 649,
+    passingScore: 647,
     passingPP: 398,
     competitiveness: 'Ketat'
   },
@@ -526,7 +526,7 @@ const FT_MAJORS: UndipMajor[] = [
     snbpSeats: 24,
     snbtSeats: 36,
     mandiriSeats: 59,
-    passingScore: 668,
+    passingScore: 665,
     passingPP: 436,
     competitiveness: 'Menengah'
   },
@@ -542,7 +542,7 @@ const FT_MAJORS: UndipMajor[] = [
     snbpSeats: 20,
     snbtSeats: 31,
     mandiriSeats: 51,
-    passingScore: 638,
+    passingScore: 636,
     passingPP: 376,
     competitiveness: 'Ramah'
   }
@@ -563,7 +563,7 @@ const FISIP_MAJORS: UndipMajor[] = [
     snbpSeats: 61,
     snbtSeats: 92,
     mandiriSeats: 153,
-    passingScore: 636,
+    passingScore: 637,
     passingPP: 372,
     competitiveness: 'Ketat'
   },
@@ -579,7 +579,7 @@ const FISIP_MAJORS: UndipMajor[] = [
     snbpSeats: 61,
     snbtSeats: 92,
     mandiriSeats: 153,
-    passingScore: 634,
+    passingScore: 636,
     passingPP: 368,
     competitiveness: 'Sangat Ketat'
   },
@@ -595,7 +595,7 @@ const FISIP_MAJORS: UndipMajor[] = [
     snbpSeats: 37,
     snbtSeats: 56,
     mandiriSeats: 94,
-    passingScore: 646,
+    passingScore: 648,
     passingPP: 392,
     competitiveness: 'Ketat'
   },
@@ -612,7 +612,7 @@ const FISIP_MAJORS: UndipMajor[] = [
     snbpSeats: 49,
     snbtSeats: 74,
     mandiriSeats: 123,
-    passingScore: 624,
+    passingScore: 626,
     passingPP: 348,
     competitiveness: 'Menengah'
   },
@@ -628,7 +628,7 @@ const FISIP_MAJORS: UndipMajor[] = [
     snbpSeats: 44,
     snbtSeats: 66,
     mandiriSeats: 111,
-    passingScore: 612,
+    passingScore: 616,
     passingPP: 324,
     competitiveness: 'Menengah'
   },
@@ -644,7 +644,7 @@ const FISIP_MAJORS: UndipMajor[] = [
     snbpSeats: 29,
     snbtSeats: 43,
     mandiriSeats: 72,
-    passingScore: 635,
+    passingScore: 637,
     passingPP: 370,
     competitiveness: 'Ramah'
   }
@@ -665,8 +665,8 @@ const FIB_MAJORS: UndipMajor[] = [
     snbpSeats: 49,
     snbtSeats: 74,
     mandiriSeats: 123,
-    passingScore: 676,
-    passingPP: 452,
+    passingScore: 673,
+    passingPP: 442,
     competitiveness: 'Menengah'
   },
   {
@@ -681,7 +681,7 @@ const FIB_MAJORS: UndipMajor[] = [
     snbpSeats: 37,
     snbtSeats: 56,
     mandiriSeats: 94,
-    passingScore: 636,
+    passingScore: 638,
     passingPP: 372,
     competitiveness: 'Ketat'
   },
@@ -697,7 +697,7 @@ const FIB_MAJORS: UndipMajor[] = [
     snbpSeats: 37,
     snbtSeats: 56,
     mandiriSeats: 94,
-    passingScore: 648,
+    passingScore: 650,
     passingPP: 396,
     competitiveness: 'Menengah'
   },
@@ -713,7 +713,7 @@ const FIB_MAJORS: UndipMajor[] = [
     snbpSeats: 24,
     snbtSeats: 36,
     mandiriSeats: 59,
-    passingScore: 614,
+    passingScore: 617,
     passingPP: 328,
     competitiveness: 'Ramah'
   },
@@ -730,7 +730,7 @@ const FIB_MAJORS: UndipMajor[] = [
     snbpSeats: 31,
     snbtSeats: 46,
     mandiriSeats: 76,
-    passingScore: 592,
+    passingScore: 600,
     passingPP: 284,
     competitiveness: 'Menengah'
   },
@@ -746,7 +746,7 @@ const FIB_MAJORS: UndipMajor[] = [
     snbpSeats: 24,
     snbtSeats: 36,
     mandiriSeats: 59,
-    passingScore: 584,
+    passingScore: 595,
     passingPP: 268,
     competitiveness: 'Ramah'
   },
@@ -762,7 +762,7 @@ const FIB_MAJORS: UndipMajor[] = [
     snbpSeats: 17,
     snbtSeats: 26,
     mandiriSeats: 42,
-    passingScore: 582,
+    passingScore: 594,
     passingPP: 264,
     competitiveness: 'Sepi Peminat'
   },
@@ -778,8 +778,8 @@ const FIB_MAJORS: UndipMajor[] = [
     snbpSeats: 17,
     snbtSeats: 26,
     mandiriSeats: 42,
-    passingScore: 568,
-    passingPP: 236,
+    passingScore: 579,
+    passingPP: 214,
     competitiveness: 'Sepi Peminat'
   }
 ];
@@ -798,8 +798,8 @@ const FEB_MAJORS: UndipMajor[] = [
     snbpSeats: 87,
     snbtSeats: 130,
     mandiriSeats: 218,
-    passingScore: 663,
-    passingPP: 426,
+    passingScore: 654,
+    passingPP: 408,
     competitiveness: 'Sangat Ketat'
   },
   {
@@ -814,8 +814,8 @@ const FEB_MAJORS: UndipMajor[] = [
     snbpSeats: 70,
     snbtSeats: 104,
     mandiriSeats: 174,
-    passingScore: 648,
-    passingPP: 396,
+    passingScore: 662,
+    passingPP: 426,
     competitiveness: 'Ketat'
   },
   {
@@ -830,7 +830,7 @@ const FEB_MAJORS: UndipMajor[] = [
     snbpSeats: 66,
     snbtSeats: 100,
     mandiriSeats: 166,
-    passingScore: 624,
+    passingScore: 625,
     passingPP: 348,
     competitiveness: 'Menengah'
   },
@@ -862,7 +862,7 @@ const FEB_MAJORS: UndipMajor[] = [
     snbpSeats: 37,
     snbtSeats: 56,
     mandiriSeats: 94,
-    passingScore: 609,
+    passingScore: 611,
     passingPP: 318,
     competitiveness: 'Ramah'
   }
@@ -883,7 +883,7 @@ const FPIK_MAJORS: UndipMajor[] = [
     snbpSeats: 37,
     snbtSeats: 56,
     mandiriSeats: 94,
-    passingScore: 602,
+    passingScore: 606,
     passingPP: 304,
     competitiveness: 'Ramah'
   },
@@ -899,7 +899,7 @@ const FPIK_MAJORS: UndipMajor[] = [
     snbpSeats: 32,
     snbtSeats: 49,
     mandiriSeats: 81,
-    passingScore: 618,
+    passingScore: 617,
     passingPP: 336,
     competitiveness: 'Ramah'
   },
@@ -915,7 +915,7 @@ const FPIK_MAJORS: UndipMajor[] = [
     snbpSeats: 27,
     snbtSeats: 41,
     mandiriSeats: 68,
-    passingScore: 578,
+    passingScore: 591,
     passingPP: 256,
     competitiveness: 'Sepi Peminat'
   },
@@ -932,7 +932,7 @@ const FPIK_MAJORS: UndipMajor[] = [
     snbpSeats: 37,
     snbtSeats: 56,
     mandiriSeats: 94,
-    passingScore: 582,
+    passingScore: 593,
     passingPP: 264,
     competitiveness: 'Ramah'
   },
@@ -948,7 +948,7 @@ const FPIK_MAJORS: UndipMajor[] = [
     snbpSeats: 29,
     snbtSeats: 43,
     mandiriSeats: 72,
-    passingScore: 565,
+    passingScore: 584,
     passingPP: 230,
     competitiveness: 'Sepi Peminat'
   },
@@ -964,7 +964,7 @@ const FPIK_MAJORS: UndipMajor[] = [
     snbpSeats: 29,
     snbtSeats: 43,
     mandiriSeats: 72,
-    passingScore: 559,
+    passingScore: 580,
     passingPP: 218,
     competitiveness: 'Sepi Peminat'
   }
@@ -984,7 +984,7 @@ const FPP_MAJORS: UndipMajor[] = [
     snbpSeats: 61,
     snbtSeats: 92,
     mandiriSeats: 153,
-    passingScore: 592,
+    passingScore: 599,
     passingPP: 284,
     competitiveness: 'Ramah'
   },
@@ -1000,7 +1000,7 @@ const FPP_MAJORS: UndipMajor[] = [
     snbpSeats: 49,
     snbtSeats: 74,
     mandiriSeats: 123,
-    passingScore: 620,
+    passingScore: 621,
     passingPP: 340,
     competitiveness: 'Menengah'
   },
@@ -1032,7 +1032,7 @@ const FPP_MAJORS: UndipMajor[] = [
     snbpSeats: 37,
     snbtSeats: 56,
     mandiriSeats: 94,
-    passingScore: 595,
+    passingScore: 601,
     passingPP: 290,
     competitiveness: 'Ramah'
   }
@@ -1085,7 +1085,7 @@ const FK_MAJORS: UndipMajor[] = [
     snbpSeats: 29,
     snbtSeats: 43,
     mandiriSeats: 72,
-    passingScore: 660,
+    passingScore: 661,
     passingPP: 420,
     competitiveness: 'Sangat Ketat'
   },
@@ -1102,8 +1102,8 @@ const FK_MAJORS: UndipMajor[] = [
     snbpSeats: 73,
     snbtSeats: 110,
     mandiriSeats: 183,
-    passingScore: 718,
-    passingPP: 590,
+    passingScore: 702,
+    passingPP: 508,
     competitiveness: 'Sangat Ketat'
   },
   {
@@ -1118,7 +1118,7 @@ const FK_MAJORS: UndipMajor[] = [
     snbpSeats: 24,
     snbtSeats: 36,
     mandiriSeats: 59,
-    passingScore: 688,
+    passingScore: 689,
     passingPP: 476,
     competitiveness: 'Sangat Ketat'
   }
@@ -1138,7 +1138,7 @@ const FKM_MAJORS: UndipMajor[] = [
     snbpSeats: 73,
     snbtSeats: 110,
     mandiriSeats: 183,
-    passingScore: 636,
+    passingScore: 637,
     passingPP: 372,
     competitiveness: 'Menengah'
   },
@@ -1174,7 +1174,7 @@ const FH_MAJORS: UndipMajor[] = [
     snbpSeats: 235,
     snbtSeats: 352,
     mandiriSeats: 587,
-    passingScore: 642,
+    passingScore: 644,
     passingPP: 384,
     competitiveness: 'Ketat'
   }
@@ -1194,7 +1194,7 @@ const PSIKOLOGI_MAJORS: UndipMajor[] = [
     snbpSeats: 99,
     snbtSeats: 148,
     mandiriSeats: 247,
-    passingScore: 652,
+    passingScore: 654,
     passingPP: 404,
     competitiveness: 'Sangat Ketat'
   }
@@ -1215,7 +1215,7 @@ const SV_MAJORS: UndipMajor[] = [
     snbpSeats: 24,
     snbtSeats: 36,
     mandiriSeats: 59,
-    passingScore: 643,
+    passingScore: 641,
     passingPP: 386,
     competitiveness: 'Menengah'
   },
@@ -1231,7 +1231,7 @@ const SV_MAJORS: UndipMajor[] = [
     snbpSeats: 29,
     snbtSeats: 43,
     mandiriSeats: 72,
-    passingScore: 594,
+    passingScore: 599,
     passingPP: 288,
     competitiveness: 'Menengah'
   },
@@ -1247,7 +1247,7 @@ const SV_MAJORS: UndipMajor[] = [
     snbpSeats: 29,
     snbtSeats: 43,
     mandiriSeats: 72,
-    passingScore: 615,
+    passingScore: 614,
     passingPP: 330,
     competitiveness: 'Menengah'
   },
@@ -1263,7 +1263,7 @@ const SV_MAJORS: UndipMajor[] = [
     snbpSeats: 24,
     snbtSeats: 36,
     mandiriSeats: 59,
-    passingScore: 597,
+    passingScore: 601,
     passingPP: 294,
     competitiveness: 'Ramah'
   },
@@ -1279,7 +1279,7 @@ const SV_MAJORS: UndipMajor[] = [
     snbpSeats: 27,
     snbtSeats: 41,
     mandiriSeats: 68,
-    passingScore: 608,
+    passingScore: 609,
     passingPP: 316,
     competitiveness: 'Menengah'
   },
@@ -1296,7 +1296,7 @@ const SV_MAJORS: UndipMajor[] = [
     snbpSeats: 44,
     snbtSeats: 66,
     mandiriSeats: 111,
-    passingScore: 642,
+    passingScore: 640,
     passingPP: 384,
     competitiveness: 'Menengah'
   },
@@ -1312,7 +1312,7 @@ const SV_MAJORS: UndipMajor[] = [
     snbpSeats: 34,
     snbtSeats: 51,
     mandiriSeats: 85,
-    passingScore: 598,
+    passingScore: 601,
     passingPP: 296,
     competitiveness: 'Ramah'
   },
@@ -1362,7 +1362,7 @@ const SV_MAJORS: UndipMajor[] = [
     snbpSeats: 34,
     snbtSeats: 51,
     mandiriSeats: 85,
-    passingScore: 588,
+    passingScore: 598,
     passingPP: 276,
     competitiveness: 'Ramah'
   },
@@ -1378,7 +1378,7 @@ const SV_MAJORS: UndipMajor[] = [
     snbpSeats: 44,
     snbtSeats: 66,
     mandiriSeats: 111,
-    passingScore: 614,
+    passingScore: 617,
     passingPP: 328,
     competitiveness: 'Menengah'
   }

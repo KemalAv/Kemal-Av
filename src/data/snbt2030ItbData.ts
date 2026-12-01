@@ -18,8 +18,8 @@ export const ALL_ITB_MAJORS: ItbMajor[] = [
     snbpSeats: 65,
     snbtSeats: 130,
     mandiriSeats: 130,
-    passingScore: 707,
-    passingPP: 535,
+    passingScore: 704,
+    passingPP: 536,
     competitiveness: 'Ketat'
   },
   {
@@ -35,8 +35,8 @@ export const ALL_ITB_MAJORS: ItbMajor[] = [
     snbpSeats: 58,
     snbtSeats: 115,
     mandiriSeats: 115,
-    passingScore: 745,
-    passingPP: 725,
+    passingScore: 744,
+    passingPP: 736,
     competitiveness: 'Sangat Ketat'
   },
   {
@@ -52,8 +52,8 @@ export const ALL_ITB_MAJORS: ItbMajor[] = [
     snbpSeats: 28,
     snbtSeats: 56,
     mandiriSeats: 56,
-    passingScore: 720,
-    passingPP: 600,
+    passingScore: 715,
+    passingPP: 576,
     competitiveness: 'Sangat Ketat'
   },
   {
@@ -86,8 +86,8 @@ export const ALL_ITB_MAJORS: ItbMajor[] = [
     snbpSeats: 50,
     snbtSeats: 100,
     mandiriSeats: 100,
-    passingScore: 748,
-    passingPP: 740,
+    passingScore: 746,
+    passingPP: 744,
     competitiveness: 'Sangat Ketat'
   },
   {
@@ -103,7 +103,7 @@ export const ALL_ITB_MAJORS: ItbMajor[] = [
     snbpSeats: 38,
     snbtSeats: 75,
     mandiriSeats: 75,
-    passingScore: 680,
+    passingScore: 677,
     passingPP: 460,
     competitiveness: 'Menengah'
   },
@@ -120,7 +120,7 @@ export const ALL_ITB_MAJORS: ItbMajor[] = [
     snbpSeats: 17,
     snbtSeats: 33,
     mandiriSeats: 33,
-    passingScore: 688,
+    passingScore: 685,
     passingPP: 476,
     competitiveness: 'Menengah'
   },
@@ -137,7 +137,7 @@ export const ALL_ITB_MAJORS: ItbMajor[] = [
     snbpSeats: 15,
     snbtSeats: 30,
     mandiriSeats: 30,
-    passingScore: 676,
+    passingScore: 673,
     passingPP: 452,
     competitiveness: 'Menengah'
   },
@@ -154,7 +154,7 @@ export const ALL_ITB_MAJORS: ItbMajor[] = [
     snbpSeats: 15,
     snbtSeats: 30,
     mandiriSeats: 30,
-    passingScore: 665,
+    passingScore: 663,
     passingPP: 430,
     competitiveness: 'Menengah'
   },
@@ -171,7 +171,7 @@ export const ALL_ITB_MAJORS: ItbMajor[] = [
     snbpSeats: 30,
     snbtSeats: 60,
     mandiriSeats: 60,
-    passingScore: 714,
+    passingScore: 711,
     passingPP: 570,
     competitiveness: 'Ketat'
   },
@@ -188,7 +188,7 @@ export const ALL_ITB_MAJORS: ItbMajor[] = [
     snbpSeats: 49,
     snbtSeats: 98,
     mandiriSeats: 98,
-    passingScore: 691,
+    passingScore: 688,
     passingPP: 482,
     competitiveness: 'Ketat'
   },
@@ -205,8 +205,8 @@ export const ALL_ITB_MAJORS: ItbMajor[] = [
     snbpSeats: 34,
     snbtSeats: 67,
     mandiriSeats: 67,
-    passingScore: 753,
-    passingPP: 765,
+    passingScore: 754,
+    passingPP: 790,
     competitiveness: 'Sangat Ketat'
   },
   {
@@ -222,8 +222,8 @@ export const ALL_ITB_MAJORS: ItbMajor[] = [
     snbpSeats: 38,
     snbtSeats: 75,
     mandiriSeats: 75,
-    passingScore: 738,
-    passingPP: 690,
+    passingScore: 737,
+    passingPP: 704,
     competitiveness: 'Sangat Ketat'
   },
   {
@@ -239,7 +239,7 @@ export const ALL_ITB_MAJORS: ItbMajor[] = [
     snbpSeats: 55,
     snbtSeats: 110,
     mandiriSeats: 110,
-    passingScore: 663,
+    passingScore: 665,
     passingPP: 426,
     competitiveness: 'Menengah'
   },
@@ -256,7 +256,7 @@ export const ALL_ITB_MAJORS: ItbMajor[] = [
     snbpSeats: 28,
     snbtSeats: 55,
     mandiriSeats: 55,
-    passingScore: 702,
+    passingScore: 703,
     passingPP: 510,
     competitiveness: 'Ketat'
   },
@@ -273,7 +273,7 @@ export const ALL_ITB_MAJORS: ItbMajor[] = [
     snbpSeats: 32,
     snbtSeats: 63,
     mandiriSeats: 63,
-    passingScore: 628,
+    passingScore: 630,
     passingPP: 356,
     competitiveness: 'Ramah'
   },
@@ -290,8 +290,8 @@ export const ALL_ITB_MAJORS: ItbMajor[] = [
     snbpSeats: 45,
     snbtSeats: 90,
     mandiriSeats: 90,
-    passingScore: 723,
-    passingPP: 615,
+    passingScore: 732,
+    passingPP: 678,
     competitiveness: 'Sangat Ketat'
   },
   {
@@ -307,8 +307,8 @@ export const ALL_ITB_MAJORS: ItbMajor[] = [
     snbpSeats: 20,
     snbtSeats: 40,
     mandiriSeats: 40,
-    passingScore: 711,
-    passingPP: 555,
+    passingScore: 708,
+    passingPP: 554,
     competitiveness: 'Ketat'
   },
   {
@@ -324,8 +324,8 @@ export const ALL_ITB_MAJORS: ItbMajor[] = [
     snbpSeats: 53,
     snbtSeats: 105,
     mandiriSeats: 105,
-    passingScore: 719,
-    passingPP: 595,
+    passingScore: 715,
+    passingPP: 596,
     competitiveness: 'Ketat'
   },
   {
@@ -341,8 +341,8 @@ export const ALL_ITB_MAJORS: ItbMajor[] = [
     snbpSeats: 28,
     snbtSeats: 55,
     mandiriSeats: 55,
-    passingScore: 741,
-    passingPP: 705,
+    passingScore: 743,
+    passingPP: 728,
     competitiveness: 'Sangat Ketat'
   },
   {
@@ -358,8 +358,8 @@ export const ALL_ITB_MAJORS: ItbMajor[] = [
     snbpSeats: 9,
     snbtSeats: 18,
     mandiriSeats: 18,
-    passingScore: 675,
-    passingPP: 450,
+    passingScore: 676,
+    passingPP: 452,
     competitiveness: 'Menengah'
   },
   {
@@ -375,8 +375,8 @@ export const ALL_ITB_MAJORS: ItbMajor[] = [
     snbpSeats: 14,
     snbtSeats: 28,
     mandiriSeats: 28,
-    passingScore: 709,
-    passingPP: 545,
+    passingScore: 715,
+    passingPP: 582,
     competitiveness: 'Ketat'
   },
   {
@@ -392,8 +392,8 @@ export const ALL_ITB_MAJORS: ItbMajor[] = [
     snbpSeats: 18,
     snbtSeats: 35,
     mandiriSeats: 35,
-    passingScore: 693,
-    passingPP: 486,
+    passingScore: 698,
+    passingPP: 502,
     competitiveness: 'Ketat'
   },
   {
@@ -409,7 +409,7 @@ export const ALL_ITB_MAJORS: ItbMajor[] = [
     snbpSeats: 15,
     snbtSeats: 30,
     mandiriSeats: 30,
-    passingScore: 663,
+    passingScore: 661,
     passingPP: 426,
     competitiveness: 'Menengah'
   }
