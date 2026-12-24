@@ -26,8 +26,6 @@ import { QuranMiniApp } from './components/quran-miniapp/App';
 import { ExamComparison } from './components/ExamComparison';
 import { Snbt2030Simulator } from './components/Snbt2030Simulator';
 import { BookReaderApp } from './components/book-reader/BookReaderApp';
-import { InfinityBoardApp } from './components/infinity-board/InfinityBoardApp';
-import { PdfExtractApp } from './components/pdf-extract/PdfExtractApp';
 import { useLocalization } from './hooks/useLocalization';
 import { PracticeMode, PracticeView, Flashcard, MultipleChoiceQuestion, BlogPost } from './types';
 import { Icons } from './constants';
@@ -57,10 +55,6 @@ function SubdomainManager() {
       navigate('/app/rencana-masa-depan', { replace: true });
     } else if ((subdomain === 'reader' || subdomain === 'fable') && !currentPath.startsWith('/app/fable-reader')) {
       navigate('/app/fable-reader', { replace: true });
-    } else if ((subdomain === 'board' || subdomain === 'infinity') && !currentPath.startsWith('/app/infinity-board')) {
-      navigate('/app/infinity-board', { replace: true });
-    } else if ((subdomain === 'extract' || subdomain === 'pdf' || subdomain === 'scanner') && !currentPath.startsWith('/app/pdf-extract')) {
-      navigate('/app/pdf-extract', { replace: true });
     }
   }, [navigate, location.pathname]);
 
@@ -384,16 +378,6 @@ export default function App() {
       case 'reader':
       case 'fable':
         return <BookReaderApp onBackToHome={() => navigate('/')} />;
-      case 'infinity-board':
-      case 'infinity':
-      case 'board':
-      case 'sketch':
-        return <InfinityBoardApp onBackToHome={() => navigate('/')} />;
-      case 'pdf-extract':
-      case 'pdf-extrack':
-      case 'pdf-scanner':
-      case 'extract':
-        return <PdfExtractApp onBackToHome={() => navigate('/')} />;
       default:
         return <Navigate to="/" replace />;
     }
@@ -405,10 +389,6 @@ export default function App() {
       <OfflineIndicator />
       <Routes>
         <Route path="/" element={<MainSite />} />
-        <Route path="/board" element={<FullscreenScope><InfinityBoardApp onBackToHome={() => navigate('/')} /></FullscreenScope>} />
-        <Route path="/extract" element={<FullscreenScope><PdfExtractApp onBackToHome={() => navigate('/')} /></FullscreenScope>} />
-        <Route path="/pdf-extract" element={<FullscreenScope><PdfExtractApp onBackToHome={() => navigate('/')} /></FullscreenScope>} />
-        <Route path="/infinity-board" element={<FullscreenScope><InfinityBoardApp onBackToHome={() => navigate('/')} /></FullscreenScope>} />
         <Route path="/app/:title" element={<FullscreenScope><AppRouter /></FullscreenScope>} />
         <Route path="/articles/:title" element={<FullscreenScope><ArticleReader /></FullscreenScope>} />
         <Route path="/articles" element={<MainSite />} />

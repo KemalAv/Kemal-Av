@@ -24,7 +24,7 @@ export const universityRoadmapData: UniversityRoadmapCampus[] = [
           {
             type: 'pilihan1',
             label: 'PILIHAN 1',
-            major: 'Industrial Engineering',
+            major: 'Teknik Industri',
             degree: 'S1',
             reason: 'Fokus utama pada efisiensi sistem kerja, riset operasional, optimasi rantai pasok (supply chain), dan manajemen pergudangan otomatis. Sangat relevan untuk otomatisasi alur barang, kontrol stok, dan efisiensi di 3 gerai franchise waralaba keluarga.',
             benefits: 'Prestise internasional UGM (peringkat 1 nasional), akreditasi dunia ABET, jejaring alumni elit CEO korporasi, kurikulum berbahasa Inggris penuh, peluang exchange / double degree di luar negeri, serta fondasi manajemen operasional kelas atas.'
@@ -110,7 +110,7 @@ export const universityRoadmapData: UniversityRoadmapCampus[] = [
           {
             type: 'pilihan1',
             label: 'PILIHAN 1',
-            major: 'Industrial Engineering',
+            major: 'Teknik Industri',
             degree: 'S1',
             reason: 'Meraih standar pendidikan global dan kurikulum berbahasa Inggris penuh untuk teknik industri dengan keuntungan lokasi tetap di Semarang (pulang-pergi dari rumah).',
             benefits: 'Lingkungan akademik internasional, peluang exchange atau double degree di universitas mitra luar negeri, efisiensi waktu & biaya hidup karena tetap berpusat di Semarang, serta persiapan menjadi pimpinan ekosistem bisnis keluarga.'
@@ -222,7 +222,7 @@ export const universityRoadmapData: UniversityRoadmapCampus[] = [
           {
             type: 'pilihan1',
             label: 'PILIHAN 1',
-            major: 'Smart Industrial Engineering',
+            major: 'Teknik Industri',
             degree: 'S1',
             reason: 'Kurikulum inovatif yang secara khusus menyatukan teknik industri dengan teknologi Smart Factory, Industrial IoT, AI Analytics, dan otomatisasi manufaktur generasi baru, berlokasi sangat modern di kawasan POJ City Semarang.',
             benefits: 'Kampus berstandar internasional terakreditasi Unggul, program unggulan 2+1+1 (magang 1 tahun penuh di korporasi multinasional), fasilitas super mutakhir, dekat dari rumah, jejaring karir global.'

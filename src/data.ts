@@ -41,18 +41,6 @@ export const works: Project[] = [
 
 export const apps: Project[] = [
   {
-    title: "PDF Extract",
-    description: "Pemindai dokumen via kamera dengan crop otomatis, filter dokumen, multi-halaman, ekspor PDF/ZIP, dan OCR.",
-    link: "#",
-    type: "app"
-  },
-  {
-    title: "Infinity Board",
-    description: "Papan sketsa & kanvas tak terbatas dengan pen, bentuk, upload gambar, multi-proyek, dan ekspor PNG/SVG/JSON.",
-    link: "#",
-    type: "app"
-  },
-  {
     title: "Book Reader",
     description: "Pembaca dokumen Word, PDF, dan teks dengan kontrol WPM, sorotan kata & huruf, auto-scroll, dan text-to-speech.",
     link: "#",
