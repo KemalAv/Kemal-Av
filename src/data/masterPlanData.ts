@@ -212,7 +212,7 @@ export const masterPlanData: MasterPlanData = {
     }
   ],
   deviceSpecs: [
-    { name: "Ponsel", model: "Z Fold 5 Cream", status: "completed" },
+    { name: "Ponsel", model: "Samsung Galaxy A15", status: "completed" },
     { name: "Motor", model: "Yamaha Aerox Putih (White-Blue Futuristic + Hatsune Miku)", status: "completed" },
     { name: "Laptop", model: "RTX 3050 - 144Hz Screen", status: "completed" }
   ],

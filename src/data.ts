@@ -23,6 +23,10 @@ export const works: Project[] = [
     title: "Octavia Piano 🎹",
     description: "Platform web interaktif seputar piano untuk membantu pemain belajar lagu tingkat tinggi.",
     link: "https://octaviapiano.com",
+    alternatives: [
+      { label: "octaviapiano.com", link: "https://octaviapiano.com" },
+      { label: "octaviapiano.vercel.app", link: "https://octaviapiano.vercel.app/" }
+    ],
     type: "work"
   },
   {
@@ -41,26 +45,14 @@ export const works: Project[] = [
 
 export const apps: Project[] = [
   {
-    title: "Book Reader",
-    description: "Pembaca dokumen Word, PDF, dan teks dengan kontrol WPM, sorotan kata & huruf, auto-scroll, dan text-to-speech.",
-    link: "#",
-    type: "app"
-  },
-  {
     title: "Rencana Masa Depan",
     description: "Dashboard interaktif strategi hibrida tekno-finansial dan target masa depan Kemal.",
     link: "#",
     type: "app"
   },
   {
-    title: "Hafalan Al-Qur'an",
-    description: "Mini app pendukung hafalan Al-Qur'an dengan fitur per surat dan ayat.",
-    link: "#",
-    type: "app"
-  },
-  {
-    title: "Bikin Kuis Materi",
-    description: "Tool untuk mengubah materi PDF/teks menjadi quic kuis Flashcard atau MCQ.",
+    title: "HTML Viewers",
+    description: "Buka file HTML dari perangkat atau tautan web dalam pratinjau layar penuh, serta akses folder materi pembelajaran.",
     link: "#",
     type: "app"
   },
@@ -89,6 +81,10 @@ export const socials: SocialLink[] = [
     platform: "Instagram",
     handle: "@kemalav_",
     link: "https://www.instagram.com/kemalav_/",
+    alternatives: [
+      { label: "@kemalav_", link: "https://www.instagram.com/kemalav_/" },
+      { label: "@kemalav2", link: "https://www.instagram.com/kemalav2/" }
+    ],
     icon: "Instagram"
   },
   {

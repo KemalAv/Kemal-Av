@@ -15,6 +15,7 @@ export interface Project {
   title: string;
   description: string;
   link: string;
+  alternatives?: { label: string; link: string }[];
   icon?: string;
   type: 'work' | 'app';
 }
@@ -23,6 +24,7 @@ export interface SocialLink {
   platform: string;
   handle: string;
   link: string;
+  alternatives?: { label: string; link: string }[];
   icon: string;
 }
 

@@ -1,8 +1,8 @@
 export const translations = {
   id: {
     practice: {
-      title: "Bikin Kuis Materi",
-      subtitle: "Ubah materi belajar jadi kuis interaktif dengan cepat.",
+      title: "HTML Viewers",
+      subtitle: "Buka dan lihat materi HTML dari tautan atau file perangkat.",
       chooseMode: "Pilih Mode",
       flashcard: "Kartu Hafalan",
       flashcardDesc: "Hafalkan materi dengan sistem kartu bolak-balik.",
@@ -137,8 +137,8 @@ export const translations = {
   en: {
     practice: {
       // Practice app is Indo only as per user request now
-      title: "Bikin Kuis Materi",
-      subtitle: "Ubah materi belajar jadi kuis interaktif dengan cepat.",
+      title: "HTML Viewers",
+      subtitle: "Open and view HTML learning materials from a link or local file.",
       chooseMode: "Pilih Mode",
       flashcard: "Kartu Hafalan",
       flashcardDesc: "Hafalkan materi dengan sistem kartu bolak-balik.",

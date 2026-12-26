@@ -16,18 +16,10 @@ import Articles from './components/Articles';
 import { works, apps, articles } from './data';
 import { getSubdomain } from './lib/subdomain';
 
-// Mini App Imports
-import { MainMenu } from './components/MainMenu';
-import { FlashcardInputArea } from './components/FlashcardInputArea';
-import { FlashcardReviewArea } from './components/FlashcardReviewArea';
-import { MultipleChoiceInputArea } from './components/MultipleChoiceInputArea';
-import { MultipleChoiceArea } from './components/MultipleChoiceArea';
-import { QuranMiniApp } from './components/quran-miniapp/App';
 import { ExamComparison } from './components/ExamComparison';
-import { Snbt2030Simulator } from './components/Snbt2030Simulator';
-import { BookReaderApp } from './components/book-reader/BookReaderApp';
+import HtmlViewerApp from './components/HtmlViewerApp';
 import { useLocalization } from './hooks/useLocalization';
-import { PracticeMode, PracticeView, Flashcard, MultipleChoiceQuestion, BlogPost } from './types';
+import { BlogPost } from './types';
 import { Icons } from './constants';
 import { Button } from './components/Button';
 import { ContentRenderer } from './components/ContentRenderer';
@@ -45,16 +37,12 @@ function SubdomainManager() {
 
     if (subdomain === 'articles' && !currentPath.startsWith('/articles')) {
       navigate('/articles', { replace: true });
-    } else if (subdomain === 'quran' && !currentPath.startsWith('/app/hafalan-al-quran')) {
-      navigate('/app/hafalan-al-quran', { replace: true });
-    } else if (subdomain === 'practice' && !currentPath.startsWith('/app/bikin-kuis-materi')) {
-      navigate('/app/bikin-kuis-materi', { replace: true });
+    } else if (subdomain === 'practice' && !currentPath.startsWith('/app/html-viewers')) {
+      navigate('/app/html-viewers', { replace: true });
     } else if (subdomain === 'exam' && !currentPath.startsWith('/app/perbandingan-pencapaian')) {
       navigate('/app/perbandingan-pencapaian', { replace: true });
     } else if (subdomain === 'dream' && !currentPath.startsWith('/app/rencana-masa-depan')) {
       navigate('/app/rencana-masa-depan', { replace: true });
-    } else if ((subdomain === 'reader' || subdomain === 'fable') && !currentPath.startsWith('/app/fable-reader')) {
-      navigate('/app/fable-reader', { replace: true });
     }
   }, [navigate, location.pathname]);
 
@@ -66,17 +54,9 @@ export default function App() {
   
   // Navigation State
   const [selectedArticle, setSelectedArticle] = useState<BlogPost | null>(null);
-  const [practiceMode, setPracticeMode] = useState<PracticeMode>('FLASHCARD');
-  const [practiceView, setPracticeView] = useState<PracticeView>('MENU');
 
   // App Settings
-  const [latexEnabled, setLatexEnabled] = useState(true);
-  const [shuffleEnabled, setShuffleEnabled] = useState(false);
-  const { t, language, setLanguage, toggleLanguage } = useLocalization();
-
-  // Data State
-  const [flashcards, setFlashcards] = useState<Flashcard[]>([]);
-  const [mcqs, setMcqs] = useState<MultipleChoiceQuestion[]>([]);
+  const { t, language, toggleLanguage } = useLocalization();
 
   // Handlers
   const openApp = useCallback((title: string) => {
@@ -88,24 +68,6 @@ export default function App() {
     setSelectedArticle(article);
     navigate(`/articles/${encodeURIComponent(article.title)}`);
   }, [navigate]);
-
-  const handleFlashcardParse = (cards: Flashcard[]) => {
-    let finalCards = [...cards];
-    if (shuffleEnabled) {
-      finalCards = finalCards.sort(() => Math.random() - 0.5);
-    }
-    setFlashcards(finalCards);
-    setPracticeView('REVIEW');
-  };
-
-  const handleMCQParse = (questions: MultipleChoiceQuestion[]) => {
-    let finalQs = [...questions];
-    if (shuffleEnabled) {
-      finalQs = finalQs.sort(() => Math.random() - 0.5);
-    }
-    setMcqs(finalQs);
-    setPracticeView('QUIZ');
-  };
 
   // Main Site View
   const MainSite = () => (
@@ -152,91 +114,6 @@ export default function App() {
           </div>
         </footer>
       </div>
-    </div>
-  );
-
-  // Practice App View
-  const PracticeAppView = () => (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 font-sans transition-colors duration-300 pb-20">
-      <header className="sticky top-0 z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border-b border-slate-200 dark:border-slate-800">
-        <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
-          <div 
-            className="flex items-center gap-2 cursor-pointer group" 
-            onClick={() => navigate('/')}
-          >
-            <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center text-white font-bold group-hover:scale-110 transition-transform">
-              K
-            </div>
-            <span className="font-display font-bold dark:text-white hidden sm:inline">Kuis Materi</span>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <Button 
-              variant={latexEnabled ? "secondary" : "ghost"} 
-              size="sm" 
-              onClick={() => setLatexEnabled(!latexEnabled)}
-              icon={<Icons.Math size={18} />}
-            >
-              <span className="hidden sm:inline">LaTeX</span>
-            </Button>
-            <Button 
-              variant={shuffleEnabled ? "secondary" : "ghost"} 
-              size="sm" 
-              onClick={() => setShuffleEnabled(!shuffleEnabled)}
-              icon={<Icons.Reset size={18} />}
-            >
-              <span className="hidden sm:inline">{t.practice.settings.shuffle}</span>
-            </Button>
-          </div>
-        </div>
-      </header>
-
-      <main className="container mx-auto">
-        {practiceView === 'MENU' && (
-          <MainMenu 
-            onSelectMode={(mode) => {
-              setPracticeMode(mode);
-              setPracticeView('INPUT');
-            }} 
-            t={t.practice}
-            onBack={() => navigate('/')}
-          />
-        )}
-
-        {practiceView === 'INPUT' && practiceMode === 'FLASHCARD' && (
-          <FlashcardInputArea 
-            onParse={handleFlashcardParse}
-            t={t.practice}
-            onBack={() => setPracticeView('MENU')}
-          />
-        )}
-
-        {practiceView === 'INPUT' && practiceMode === 'MCQ' && (
-          <MultipleChoiceInputArea 
-            onParse={handleMCQParse}
-            t={t.practice}
-            onBack={() => setPracticeView('MENU')}
-          />
-        )}
-
-        {practiceView === 'REVIEW' && (
-          <FlashcardReviewArea 
-            cards={flashcards}
-            t={t.practice}
-            onBack={() => setPracticeView('INPUT')}
-            latexEnabled={latexEnabled}
-          />
-        )}
-
-        {practiceView === 'QUIZ' && (
-          <MultipleChoiceArea 
-            questions={mcqs}
-            t={t.practice}
-            onBack={() => setPracticeView('INPUT')}
-            latexEnabled={latexEnabled}
-          />
-        )}
-      </main>
     </div>
   );
 
@@ -324,13 +201,8 @@ export default function App() {
     
     switch (title) {
       case 'bikin-kuis-materi':
-        return <PracticeAppView />;
-      case 'hafalan-al-quran':
-        return (
-          <div className="min-h-screen bg-slate-50 dark:bg-slate-950 font-sans transition-colors duration-300">
-            <QuranMiniApp onClose={() => navigate('/')} />
-          </div>
-        );
+      case 'html-viewers':
+        return <HtmlViewerApp onBackToHome={() => navigate('/')} />;
       case 'perbandingan-pencapaian':
         return (
           <div className="min-h-screen bg-slate-50 font-sans">
@@ -373,11 +245,6 @@ export default function App() {
             <DreamPlan />
           </div>
         );
-      case 'book-reader':
-      case 'fable-reader':
-      case 'reader':
-      case 'fable':
-        return <BookReaderApp onBackToHome={() => navigate('/')} />;
       default:
         return <Navigate to="/" replace />;
     }

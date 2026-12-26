@@ -3,6 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+import { useState } from 'react';
 import { motion } from 'motion/react';
 import { Project } from '../types';
 import { ExternalLink, Globe, Layout } from 'lucide-react';
@@ -15,6 +16,8 @@ interface ProjectsProps {
 }
 
 export default function Projects({ id, title, items, onItemClick }: ProjectsProps) {
+  const [selectedItem, setSelectedItem] = useState<Project | null>(null);
+
   return (
     <section id={id} className="py-24 px-4">
       <div className="max-w-7xl mx-auto">
@@ -38,6 +41,11 @@ export default function Projects({ id, title, items, onItemClick }: ProjectsProp
                 target={item.link.startsWith('#') ? undefined : "_blank"}
                 rel={item.link.startsWith('#') ? undefined : "no-referrer"}
                 onClick={(e) => {
+                  if (item.alternatives) {
+                    e.preventDefault();
+                    setSelectedItem(item);
+                    return;
+                  }
                   if (onItemClick) {
                     e.preventDefault();
                     onItemClick(item);
@@ -68,7 +76,7 @@ export default function Projects({ id, title, items, onItemClick }: ProjectsProp
                 </p>
                 
                 <div className="mt-10 pt-8 border-t border-slate-100 flex items-center justify-between font-tech text-[10px] font-black uppercase tracking-[0.3em] text-slate-400 group-hover:text-blue-600 transition-colors">
-                  <span>Lihat Proyek</span>
+                  <span>{item.alternatives ? 'Pilih tautan' : 'Lihat Proyek'}</span>
                   <div className="flex items-center gap-2">
                     <div className="w-8 h-px bg-slate-200 group-hover:bg-blue-400/50 transition-colors" />
                     <div className="w-1.5 h-1.5 rounded-full bg-blue-500 group-hover:animate-ping" />
@@ -77,6 +85,48 @@ export default function Projects({ id, title, items, onItemClick }: ProjectsProp
               </motion.a>
             ))}
           </div>
+
+          {selectedItem?.alternatives && (
+            <div
+              className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/60 p-4"
+              role="presentation"
+              onClick={() => setSelectedItem(null)}
+            >
+              <div
+                className="w-full max-w-md space-y-5 rounded-xl bg-white p-6 shadow-2xl"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="project-link-dialog-title"
+                onClick={(event) => event.stopPropagation()}
+              >
+                <div className="flex items-center justify-between gap-4">
+                  <h3 id="project-link-dialog-title" className="text-lg font-bold text-slate-900">
+                    Pilih tautan {selectedItem.title}
+                  </h3>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedItem(null)}
+                    className="rounded px-3 py-1 text-sm font-semibold text-slate-500 hover:bg-slate-100"
+                  >
+                    Tutup
+                  </button>
+                </div>
+                <div className="grid gap-3">
+                  {selectedItem.alternatives.map((alternative) => (
+                    <a
+                      key={alternative.link}
+                      href={alternative.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="rounded-lg border border-slate-200 px-4 py-3 font-semibold text-blue-700 hover:border-blue-400 hover:bg-blue-50"
+                    >
+                      {alternative.label}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
         </motion.div>
       </div>
     </section>

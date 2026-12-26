@@ -42,9 +42,6 @@ export default function Header() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-4">
-          <div className="w-2 h-2 rounded-full bg-blue-500 animate-pulse shadow-glow-blue" />
-        </div>
       </div>
     </motion.header>
   );

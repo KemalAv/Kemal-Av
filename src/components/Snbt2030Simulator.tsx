@@ -105,7 +105,7 @@ const SUBTESTS_CONFIG = [
   { key: 'ppu', name: 'Pengetahuan & Pemahaman Umum (PPU)', qCount: 20, duration: 900, desc: 'Kosakata & analogi makna' },
   { key: 'pbm', name: 'Pemahaman Bacaan & Menulis (PBM)', qCount: 20, duration: 1500, desc: 'Ejaan & kohesi teks' },
   { key: 'pk', name: 'Pengetahuan Kuantitatif (PK)', qCount: 20, duration: 1200, desc: 'Matematika dasar & aritmetika' },
-  { key: 'litIndo', name: 'Literasi Bahasa Indonesia (LBI)', qCount: 30, duration: 2700, desc: 'Analisis teks sastra & opini' },
+  { key: 'litIndo', name: 'Literasi Ilmu Pengetahuan', qCount: 30, duration: 2700, desc: 'Analisis teks sastra & opini' },
   { key: 'litIng', name: 'Literasi Bahasa Inggris (LBE)', qCount: 20, duration: 1800, desc: 'Critical reading global' },
   { key: 'pm', name: 'Penalaran Matematika (PM)', qCount: 20, duration: 2100, desc: 'Model matematis kontekstual' }
 ];
@@ -1110,7 +1110,7 @@ export const Snbt2030Simulator: React.FC<Snbt2030SimulatorProps> = ({
                 { key: 'pbm', label: 'PBM (Pemahaman Bacaan & Menulis)', code: 'PBM', color: 'accent-indigo-500', desc: 'Ejaan & kohesi teks' },
                 { key: 'ppu', label: 'PPU (Pengetahuan & Pemahaman Umum)', code: 'PPU', color: 'accent-purple-500', desc: 'Kosakata & analogi makna' },
                 { key: 'pk', label: 'PK (Pengetahuan Kuantitatif)', code: 'PK', color: 'accent-emerald-500', desc: 'Matematika dasar & aritmetika' },
-                { key: 'litIndo', label: 'Literasi Bahasa Indonesia', code: 'LIT-ID', color: 'accent-amber-500', desc: 'Analisis teks sastra & opini' },
+                { key: 'litIndo', label: 'Literasi Ilmu Pengetahuan', code: 'LIT-ID', color: 'accent-amber-500', desc: 'Analisis teks sastra & opini' },
                 { key: 'litIng', label: 'Literasi Bahasa Inggris', code: 'LIT-EN', color: 'accent-rose-500', desc: 'Critical reading global' },
                 { key: 'pm', label: 'PM (Penalaran Matematika)', code: 'PM', color: 'accent-teal-500', desc: 'Model matematis kontekstual' },
               ].map((sub) => {

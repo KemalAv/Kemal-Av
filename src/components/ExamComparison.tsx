@@ -2073,7 +2073,7 @@ export const ExamComparison: React.FC<ExamComparisonProps> = ({ t, language }) =
                 { key: "pbm" as SubtestKey, label: "PBM (Pemahaman Bacaan & Menulis)", val: utbkPBM, setter: setUtbkPBM, color: "accent-indigo-500" },
                 { key: "ppu" as SubtestKey, label: "PPU (Pengetahuan & Pemahaman Umum)", val: utbkPPU, setter: setUtbkPPU, color: "accent-purple-500" },
                 { key: "pk" as SubtestKey, label: "PK (Pengetahuan Kuantitatif)", val: utbkPK, setter: setUtbkPK, color: "accent-emerald-500" },
-                { key: "litIndo" as SubtestKey, label: "Literasi Bahasa Indonesia", val: utbkLitIndo, setter: setUtbkLitIndo, color: "accent-amber-500" },
+                { key: "litIndo" as SubtestKey, label: "Literasi Ilmu Pengetahuan", val: utbkLitIndo, setter: setUtbkLitIndo, color: "accent-amber-500" },
                 { key: "litIng" as SubtestKey, label: "Literasi Bahasa Inggris", val: utbkLitIng, setter: setUtbkLitIng, color: "accent-rose-500" },
                 { key: "pm" as SubtestKey, label: "PM (Penalaran Matematika)", val: utbkPM, setter: setUtbkPM, color: "accent-teal-500" },
               ].map((sub, index) => {
