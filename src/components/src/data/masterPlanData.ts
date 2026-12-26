@@ -31,8 +31,8 @@ export const masterPlanData: MasterPlanData = {
       {
         title: "Plan B (Jalur Teknis PTN)",
         campus: "Daftar Jalur Mandiri S1 UNDIP (Pilihan 1) / ITS (Pilihan 2) / UB (Pilihan 3) / UNNES (Pilihan 4)",
-        strategy: "Pilihan 1: S1 Teknik Elektro – Fokus pada implementasi teknologi Smart Home di aset Airbnb dan Apartemen keluarga untuk menaikkan nilai sewa. Pilihan 2: S1 Agribisnis – Berfokus pada manajemen rantai pasok komoditas sebagai opsi pengaman strategis di UNDIP.",
-        perks: "Kurikulum teknik kuat, prospek kerja otomatisasi industri."
+        strategy: "Pilihan 1: S1 Teknik Industri – Mempelajari perancangan dan perbaikan sistem operasi, riset operasional, serta manajemen produksi dan rantai pasok untuk mengoptimalkan stok, distribusi, dan proses bisnis 3 franchise keluarga. Pilihan 2: S1 Agribisnis – Berfokus pada manajemen rantai pasok komoditas sebagai opsi pengaman strategis di UNDIP.",
+        perks: "Fondasi kuat dalam optimasi proses, manajemen operasi, dan rantai pasok, dengan penerapan langsung pada bisnis retail dan peluang karier di bidang perbaikan proses serta operasional industri."
       },
       {
         title: "Plan C (Jalur Praktik Lapangan)",
@@ -72,7 +72,7 @@ export const masterPlanData: MasterPlanData = {
     targetGaji: "Di atas Rp8.000.000,- per bulan (Fresh Graduate).",
     lokasi: "Tetap berpusat di Semarang (Bisa pulang-pergi ke rumah).",
     karakter: "Memiliki komponen fisik lapangan yang kuat agar 100% aman dari otomatisasi AI.",
-    tujuanAkhir: "CEO Ekosistem bisnis Ayah (Hibrida Tekno-Finansial: Elektro + MBA)."
+    tujuanAkhir: "CEO Ekosistem bisnis Ayah (Hibrida Tekno-Finansial: Teknik Industri + MBA)."
   },
   familyBusiness: {
     retail: "3 gerai waralaba (Alfamart/Indomaret) & kemitraan lainnya.",
@@ -147,7 +147,7 @@ export const masterPlanData: MasterPlanData = {
   lifePhases: [
     {
       age: "19-21 Tahun",
-      title: "Transisi & S1 Teknik Elektro Undip",
+      title: "Transisi & S1 Teknik Industri Undip",
       description: "Fokus akademik S1 serta sinkronisasi bisnis keluarga setiap jeda semester.",
       items: [
         "Jeda Semester: Belajar Cash Flow retail & Properti di bawah bimbingan Ayah.",

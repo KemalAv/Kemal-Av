@@ -124,10 +124,10 @@ export const universityRoadmapData: UniversityRoadmapCampus[] = [
           {
             type: 'pilihan1',
             label: 'PILIHAN 1',
-            major: 'Teknik Elektro',
+            major: 'Teknik Industri',
             degree: 'S1',
-            reason: 'Pilihan teknis utama; mendalami teknik arus kuat, elektronika daya, sistem kendali, dan implementasi teknologi Smart Home di unit Airbnb / properti keluarga guna memangkas OPEX listrik. Aman 100% dari ancaman otomasi AI murni karena memiliki komponen fisik lapangan yang kuat.',
-            benefits: 'Fakultas Teknik UNDIP terakreditasi Unggul, laboratorium mesin dan tenaga listrik lengkap di Tembalang, prospek profesi Automation / PLC Engineer dengan gaji tinggi di kawasan industri Kendal/Semarang.'
+            reason: 'Pilihan teknis utama untuk mempelajari perancangan dan perbaikan sistem operasi, riset operasional, manajemen produksi, dan rantai pasok. Ilmunya relevan untuk mengoptimalkan stok, distribusi, serta proses bisnis retail dan properti keluarga.',
+            benefits: 'Membangun kompetensi dalam optimasi proses, manajemen operasi, kualitas, dan rantai pasok, dengan peluang karier di bidang perencanaan produksi, perbaikan proses, dan operasional industri di kawasan Semarang/Kendal.'
           },
           {
             type: 'pilihan2',
@@ -226,6 +226,14 @@ export const universityRoadmapData: UniversityRoadmapCampus[] = [
             degree: 'S1',
             reason: 'Kurikulum inovatif yang secara khusus menyatukan teknik industri dengan teknologi Smart Factory, Industrial IoT, AI Analytics, dan otomatisasi manufaktur generasi baru, berlokasi sangat modern di kawasan POJ City Semarang.',
             benefits: 'Kampus berstandar internasional terakreditasi Unggul, program unggulan 2+1+1 (magang 1 tahun penuh di korporasi multinasional), fasilitas super mutakhir, dekat dari rumah, jejaring karir global.'
+          },
+          {
+            type: 'pilihan2',
+            label: 'PILIHAN 2',
+            major: 'Bisnis Digital',
+            degree: 'S1',
+            reason: 'Mempelajari pengembangan model bisnis digital, pemasaran digital, dan pemanfaatan teknologi untuk mengembangkan layanan serta kanal penjualan online bagi bisnis keluarga.',
+            benefits: 'Menjadi alternatif yang berfokus pada strategi dan transformasi bisnis digital, termasuk pengembangan kanal online dan analisis kebutuhan pelanggan.'
           }
         ]
       }
@@ -304,18 +312,18 @@ export const universityRoadmapData: UniversityRoadmapCampus[] = [
           {
             type: 'pilihan1',
             label: 'PILIHAN 1',
-            major: 'S1 Teknik Elektro',
+            major: 'S1 Sistem Informasi',
             degree: 'S1',
-            reason: 'Fokus pada studi teknik kelistrikan, sistem tenaga, dan instrumentasi di PTN Semarang dengan akses logistik harian mudah dan praktis.',
-            benefits: 'Penguasaan kompetensi dasar elektronika, kendali dasar, dan sistem tenaga listrik di PTN Semarang dengan biaya terjangkau.'
+            reason: 'Pilihan utama untuk mempelajari tata kelola sistem enterprise dan rekayasa platform data bisnis; lokasi kampus di Gunungpati dekat dengan proyek rumah off-grid masa depan dan mudah dijangkau dari rumah.',
+            benefits: 'Biaya pendidikan PTN yang ekonomis, efisiensi mobilitas harian tanpa perlu kos, serta kurikulum sistem informasi bisnis yang aplikatif.'
           },
           {
             type: 'pilihan2',
             label: 'PILIHAN 2',
-            major: 'S1 Sistem Informasi',
+            major: 'S1 Teknik Elektro',
             degree: 'S1',
-            reason: 'Fokus pada tata kelola sistem enterprise dan rekayasa platform data bisnis; lokasi kampus di Gunungpati sangat dekat dengan proyek rumah off-grid masa depan dan mudah dijangkau dari rumah.',
-            benefits: 'Biaya pendidikan PTN yang ekonomis, efisiensi mobilitas harian tanpa perlu kos, kurikulum sistem informasi bisnis yang aplikatif dan terus berkembang.'
+            reason: 'Pilihan kedua untuk mempelajari sistem kelistrikan, elektronika, sistem kendali, dan instrumentasi di PTN Semarang dengan akses harian yang mudah.',
+            benefits: 'Penguasaan kompetensi elektronika, kendali, dan sistem tenaga listrik dengan biaya pendidikan PTN yang terjangkau.'
           }
         ]
       },
@@ -326,18 +334,18 @@ export const universityRoadmapData: UniversityRoadmapCampus[] = [
           {
             type: 'pilihan1',
             label: 'PILIHAN 1',
-            major: 'S1 Teknik Elektro',
+            major: 'S1 Sistem Informasi',
             degree: 'S1',
-            reason: 'Memanfaatkan portofolio sains dan fisika SMA untuk mengamankan kursi di prodi Teknik Elektro UNNES jalur prestasi.',
-            benefits: 'Pemanfaatan prestasi dan keunggulan sains SMA untuk masuk prodi teknik elektro di PTN Semarang.'
+            reason: 'Pilihan utama jalur prestasi yang memanfaatkan portofolio proyek perangkat lunak nyata, seperti pengembangan website octaviapiano.com, Chrome extension, dan aplikasi web.',
+            benefits: 'Jalur masuk berbasis validasi portofolio teknologi nyata, proses seleksi non-tes yang efisien, dan kesempatan mempelajari sistem informasi bisnis di PTN Semarang.'
           },
           {
             type: 'pilihan2',
             label: 'PILIHAN 2',
-            major: 'S1 Sistem Informasi',
+            major: 'S1 Teknik Elektro',
             degree: 'S1',
-            reason: 'Mengoptimalkan portofolio proyek perangkat lunak nyata (pengembangan website octaviapiano.com, Chrome extension, dan aplikasi web) sebagai pilihan kedua.',
-            benefits: 'Jalur masuk berbasis validasi portofolio teknologi nyata, proses seleksi non-tes yang efisien, kepastian studi di PTN Semarang.'
+            reason: 'Pilihan kedua jalur prestasi untuk memanfaatkan portofolio sains dan fisika serta minat pada sistem kelistrikan, elektronika, dan kendali.',
+            benefits: 'Kesempatan mengembangkan kompetensi teknik elektro di PTN Semarang melalui jalur seleksi prestasi.'
           }
         ]
       }

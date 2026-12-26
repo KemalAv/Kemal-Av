@@ -106,7 +106,7 @@ export const socials: SocialLink[] = [
 ];
 
 export const dreams: Dream[] = [
-  { title: "Lulus S1 Teknik Elektro 3.5 Tahun", status: "in-progress" },
+  { title: "Lulus S1 Teknik Industri 3.5 Tahun", status: "in-progress" },
   { title: "Membangun Rumah Off-Grid Gunungpati", status: "planned" },
   { title: "CEO Ekosistem Bisnis Keluarga", status: "planned" }
 ];
