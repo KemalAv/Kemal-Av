@@ -1,8 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ExternalLink, FileUp, Globe2, Maximize2, Monitor } from 'lucide-react';
-
-const LEARNING_HTML_FOLDER =
-  'https://drive.google.com/drive/folders/1kzqsYbw-i1CRGrbXobdpfM-yu_nY_wMJ?usp=drive_link';
+import { ArrowLeft, FileUp, Globe2, Maximize2, Monitor } from 'lucide-react';
 
 type HtmlSource =
   | { type: 'url'; value: string; label: string }
@@ -28,6 +25,13 @@ export default function HtmlViewerApp({ onBackToHome }: HtmlViewerAppProps) {
     return () => document.removeEventListener('fullscreenchange', updateFullscreen);
   }, []);
 
+  useEffect(() => {
+    if (source?.type !== 'file') return;
+
+    const objectUrl = source.value;
+    return () => URL.revokeObjectURL(objectUrl);
+  }, [source]);
+
   const openUrl = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     try {
@@ -43,7 +47,7 @@ export default function HtmlViewerApp({ onBackToHome }: HtmlViewerAppProps) {
     }
   };
 
-  const openFile = async (event: React.ChangeEvent<HTMLInputElement>) => {
+  const openFile = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.currentTarget.files?.[0];
     event.currentTarget.value = '';
     if (!file) return;
@@ -54,8 +58,8 @@ export default function HtmlViewerApp({ onBackToHome }: HtmlViewerAppProps) {
     }
 
     try {
-      const html = await file.text();
-      setSource({ type: 'file', value: html, label: file.name });
+      const objectUrl = URL.createObjectURL(file);
+      setSource({ type: 'file', value: objectUrl, label: file.name });
       setError('');
     } catch {
       setError(`File "${file.name}" tidak dapat dibaca.`);
@@ -109,15 +113,6 @@ export default function HtmlViewerApp({ onBackToHome }: HtmlViewerAppProps) {
               </p>
             </div>
           </div>
-          <a
-            href={LEARNING_HTML_FOLDER}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 text-sm font-bold text-white shadow-[0_8px_24px_rgba(37,99,235,0.20)] transition hover:-translate-y-0.5 hover:bg-blue-700"
-          >
-            Materi Pembelajaran
-            <ExternalLink size={16} />
-          </a>
         </header>
 
         <section className="rounded-2xl border border-slate-200/80 bg-white/75 p-3 shadow-[0_12px_40px_rgba(15,23,42,0.06)] backdrop-blur-xl sm:p-4">
@@ -187,8 +182,7 @@ export default function HtmlViewerApp({ onBackToHome }: HtmlViewerAppProps) {
               ref={iframeRef}
               key={`${source.type}:${source.label}`}
               title={`Pratinjau ${source.label}`}
-              src={source.type === 'url' ? source.value : undefined}
-              srcDoc={source.type === 'file' ? source.value : undefined}
+              src={source.value}
               sandbox="allow-scripts allow-forms allow-modals allow-presentation"
               allowFullScreen
               className="h-[62vh] min-h-[360px] w-full bg-white sm:h-[70vh] sm:min-h-[420px]"
