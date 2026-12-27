@@ -1,9 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, FileUp, Globe2, Maximize2, Monitor } from 'lucide-react';
+import { ArrowLeft, FileUp, Maximize2, Monitor } from 'lucide-react';
 
-type HtmlSource =
-  | { type: 'url'; value: string; label: string }
-  | { type: 'file'; value: string; label: string };
+interface HtmlSource {
+  value: string;
+  label: string;
+}
+
+const MAX_HTML_FILE_SIZE = 100 * 1024 * 1024;
 
 interface HtmlViewerAppProps {
   onBackToHome: () => void;
@@ -11,7 +14,6 @@ interface HtmlViewerAppProps {
 
 export default function HtmlViewerApp({ onBackToHome }: HtmlViewerAppProps) {
   const iframeRef = useRef<HTMLIFrameElement>(null);
-  const [urlInput, setUrlInput] = useState('');
   const [source, setSource] = useState<HtmlSource | null>(null);
   const [error, setError] = useState('');
   const [isFullscreen, setIsFullscreen] = useState(false);
@@ -26,26 +28,11 @@ export default function HtmlViewerApp({ onBackToHome }: HtmlViewerAppProps) {
   }, []);
 
   useEffect(() => {
-    if (source?.type !== 'file') return;
+    if (!source) return;
 
     const objectUrl = source.value;
     return () => URL.revokeObjectURL(objectUrl);
   }, [source]);
-
-  const openUrl = (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    try {
-      const parsedUrl = new URL(urlInput.trim());
-      if (parsedUrl.protocol !== 'http:' && parsedUrl.protocol !== 'https:') {
-        throw new Error('Gunakan tautan dengan protokol http atau https.');
-      }
-
-      setSource({ type: 'url', value: parsedUrl.href, label: parsedUrl.href });
-      setError('');
-    } catch (urlError) {
-      setError(urlError instanceof Error ? urlError.message : 'Tautan tidak valid.');
-    }
-  };
 
   const openFile = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.currentTarget.files?.[0];
@@ -57,9 +44,14 @@ export default function HtmlViewerApp({ onBackToHome }: HtmlViewerAppProps) {
       return;
     }
 
+    if (file.size > MAX_HTML_FILE_SIZE) {
+      setError('Ukuran file HTML maksimal 100 MB.');
+      return;
+    }
+
     try {
       const objectUrl = URL.createObjectURL(file);
-      setSource({ type: 'file', value: objectUrl, label: file.name });
+      setSource({ value: objectUrl, label: file.name });
       setError('');
     } catch {
       setError(`File "${file.name}" tidak dapat dibaca.`);
@@ -109,44 +101,25 @@ export default function HtmlViewerApp({ onBackToHome }: HtmlViewerAppProps) {
                 Pratinjau Materi
               </h1>
               <p className="mt-1 hidden text-sm text-slate-500 sm:block">
-                Buka materi HTML dari tautan atau file di perangkat.
+                Unggah file HTML hingga 100 MB dari perangkat.
               </p>
             </div>
           </div>
         </header>
 
         <section className="rounded-2xl border border-slate-200/80 bg-white/75 p-3 shadow-[0_12px_40px_rgba(15,23,42,0.06)] backdrop-blur-xl sm:p-4">
-          <div className="grid gap-3 md:grid-cols-[1fr_auto]">
-            <form onSubmit={openUrl} className="flex min-w-0 flex-col gap-2 sm:flex-row">
-              <label className="relative min-w-0 flex-1" htmlFor="html-viewer-url">
-                <span className="sr-only">Tautan HTML</span>
-                <Globe2 className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
-                <input
-                  id="html-viewer-url"
-                  type="url"
-                  value={urlInput}
-                  onChange={(event) => setUrlInput(event.target.value)}
-                  placeholder="Tempel tautan halaman HTML"
-                  className="h-12 w-full rounded-xl border border-slate-200 bg-slate-50/80 pl-11 pr-4 text-sm text-slate-800 outline-none placeholder:text-slate-400 transition focus:border-blue-400 focus:bg-white focus:ring-4 focus:ring-blue-500/10"
-                />
-              </label>
-              <button
-                type="submit"
-                className="h-12 rounded-xl bg-slate-900 px-5 text-sm font-bold text-white shadow-sm transition hover:bg-blue-600"
-              >
-                Buka tautan
-              </button>
-            </form>
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <label className="inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 text-sm font-bold text-slate-700 shadow-sm transition hover:border-blue-200 hover:bg-blue-50 hover:text-blue-700">
-            <FileUp size={18} />
-            Unggah file HTML
-            <input
-              type="file"
-              accept=".html,.htm,text/html"
-              onChange={openFile}
-              className="sr-only"
-            />
+              <FileUp size={18} />
+              Unggah file HTML (maks. 100 MB)
+              <input
+                type="file"
+                accept=".html,.htm,text/html"
+                onChange={openFile}
+                className="sr-only"
+              />
             </label>
+            <p className="text-xs text-slate-500">File dipratinjau langsung di browser, tanpa mengubah isinya.</p>
           </div>
           {error && (
             <p role="alert" className="mt-3 rounded-lg border border-rose-100 bg-rose-50 px-3 py-2 text-sm font-medium text-rose-600">
@@ -180,7 +153,7 @@ export default function HtmlViewerApp({ onBackToHome }: HtmlViewerAppProps) {
           {source ? (
             <iframe
               ref={iframeRef}
-              key={`${source.type}:${source.label}`}
+              key={source.value}
               title={`Pratinjau ${source.label}`}
               src={source.value}
               sandbox="allow-scripts allow-forms allow-modals allow-presentation"
@@ -196,7 +169,7 @@ export default function HtmlViewerApp({ onBackToHome }: HtmlViewerAppProps) {
                 </span>
                 <p className="font-bold text-slate-700">Belum ada halaman yang dibuka</p>
                 <p className="mt-2 text-sm leading-relaxed text-slate-400">
-                  Masukkan tautan atau unggah file <span className="font-mono text-slate-500">.html</span> untuk mulai melihat materi.
+                  Unggah file <span className="font-mono text-slate-500">.html</span> atau <span className="font-mono text-slate-500">.htm</span> hingga 100 MB untuk mulai melihat materi.
                 </p>
               </div>
             </div>
