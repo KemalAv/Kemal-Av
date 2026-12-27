@@ -119,7 +119,9 @@ export default function HtmlViewerApp({ onBackToHome }: HtmlViewerAppProps) {
                 className="sr-only"
               />
             </label>
-            <p className="text-xs text-slate-500">File dipratinjau langsung di browser, tanpa mengubah isinya.</p>
+            <p role="note" className="text-xs font-medium text-amber-700">
+              Peringatan: HTML berjalan tanpa sandbox. Unggah hanya file yang dipercaya; script-nya dapat mengakses data dan sesi situs ini.
+            </p>
           </div>
           {error && (
             <p role="alert" className="mt-3 rounded-lg border border-rose-100 bg-rose-50 px-3 py-2 text-sm font-medium text-rose-600">
@@ -156,7 +158,6 @@ export default function HtmlViewerApp({ onBackToHome }: HtmlViewerAppProps) {
               key={source.value}
               title={`Pratinjau ${source.label}`}
               src={source.value}
-              sandbox="allow-scripts allow-forms allow-modals allow-presentation"
               allowFullScreen
               className="h-[62vh] min-h-[360px] w-full bg-white sm:h-[70vh] sm:min-h-[420px]"
             />
